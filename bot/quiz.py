@@ -15,7 +15,3 @@ def tirer_question(questions):
 def verifier_reponse(question, index_choisi):
     return question["bonne_reponse"] == index_choisi
 
-questions = charger_questions("data/questions.json")
-q = questions[0]
-print(verifier_reponse(q, 2))
-print(verifier_reponse(q, 0))
