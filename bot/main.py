@@ -13,6 +13,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "Bienvenue sur CodeRoute BF ! Entraîne-toi au code de la route."
     )
+async def aide(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "Besoin d'aide ? Voici quelques commandes disponibles : /start, /aide"
+    )
 
 
 def main():
@@ -24,6 +28,7 @@ def main():
 
     # Relie la commande /start à la fonction start
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("aide", aide))
 
     # Le bot interroge Telegram en boucle pour recevoir les messages
     app.run_polling()
