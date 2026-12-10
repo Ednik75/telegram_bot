@@ -13,4 +13,14 @@ def test_mauvaise_reponse():
     q = questions[0]
     assert verifier_reponse(q, 0) == False
 
-    
+
+def test_chaque_question_a_4_choix():
+    questions = charger_questions(CHEMIN)
+    for q in questions:
+        assert len(q["choix"]) == 4
+
+def test_index_bonne_reponse_valide():
+    questions = charger_questions(CHEMIN)
+    for q in questions:
+        index_bonne_reponse = q["bonne_reponse"]
+        assert 0 <= index_bonne_reponse < len(q["choix"])
