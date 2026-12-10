@@ -1,5 +1,5 @@
 import json
-
+import random
 
 def charger_questions(chemin):
     with open(chemin, encoding="utf-8") as f:
@@ -7,4 +7,11 @@ def charger_questions(chemin):
     return contenu
 
 
-print(len(charger_questions("data/questions.json")))
+
+def tirer_question(questions):
+    return random.choice(questions)
+
+
+questions = charger_questions("data/questions.json")
+q = tirer_question(questions)
+print(q["question"])
