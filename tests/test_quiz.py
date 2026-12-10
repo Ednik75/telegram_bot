@@ -24,3 +24,9 @@ def test_index_bonne_reponse_valide():
     for q in questions:
         index_bonne_reponse = q["bonne_reponse"]
         assert 0 <= index_bonne_reponse < len(q["choix"])
+
+def test_id_uniques():
+    questions = charger_questions(CHEMIN)
+    ids = [q["id"] for q in questions]
+    assert len(ids) == len(set(ids)), "Les IDs des questions ne sont pas uniques"
+
