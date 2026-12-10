@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "categorie": "panneaux",
+    "question": "Que signifie un panneau triangulaire à bord rouge ?",
+    "choix": ["Indication", "Interdiction", "Danger", "Obligation"],
+    "bonne_reponse": 2,
+    "explication": "Les panneaux triangulaires à bord rouge annoncent un danger (virage, passage piéton, travaux...)."
+  },
+
+    {
+        "id": 2,
+        "categorie": "panneaux",
+        "question": "Que signifie un panneau rond à bord rouge ?",
+        "choix": ["Indication", "Interdiction", "Danger", "Obligation"],
+        "bonne_reponse": 1,
+        "explication": "Les panneaux ronds à bord rouge indiquent une interdiction (sens interdit, limitation de vitesse...)."
+    },
+    
+    {
+        "id": 3,
+        "categorie": "panneaux",
+        "question": "Que signifie un panneau carré ou rectangulaire à fond bleu ?",
+        "choix": ["Indication", "Interdiction", "Danger", "Obligation"],
+        "bonne_reponse": 0,
+        "explication": "Les panneaux carrés ou rectangulaires à fond bleu donnent des indications (parking, hôpital, station-service...)."
+    },
+
+    {
+        "id": 4,
+        "categorie": "panneaux",
+        "question": "Que signifie un panneau rond à fond bleu ?",
+        "choix": ["Indication", "Interdiction", "Danger", "Obligation"],
+        "bonne_reponse": 3,
+        "explication": "Les panneaux ronds à fond bleu indiquent une obligation (port du casque, direction obligatoire...)."
+    },
+
+
+    {
+        "id": 5,
+        "categorie": "securite",
+        "question": "Que devez-vous faire face à un panneau STOP ?",
+        "choix": ["Ralentir et passer si personne ne vient", "Klaxonner avant de passer", "Céder le passage sans forcément s'arrêter", "Marquer un arrêt complet, puis céder le passage"],
+        "bonne_reponse": 3,
+        "explication": "au STOP, l'arrêt complet est obligatoire même si la route semble libre, puis on laisse passer les autres usagers)."
+    }
+
+
+
+
+]
