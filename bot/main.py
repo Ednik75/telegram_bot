@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+from bot.handlers import commande_quiz
 
 
 from bot.database import init_db, lire_score
@@ -18,7 +19,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 async def aide(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "Besoin d'aide ? Voici quelques commandes disponibles : /start, /aide, /score"
+        "Besoin d'aide ? Voici quelques commandes disponibles : /start, /aide, /score, /quiz"
     )
 
 async def score(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -46,6 +47,7 @@ def main():
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("aide", aide))
     app.add_handler(CommandHandler("score", score))
+    app.add_handler(CommandHandler("quiz", commande_quiz))
 
     # Le bot interroge Telegram en boucle pour recevoir les messages
     app.run_polling()
