@@ -1,25 +1,32 @@
 import os
 from dotenv import load_dotenv
 from telegram import Update
-from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
-
+from telegram.ext import (
+    ApplicationBuilder,
+    CallbackQueryHandler,
+    CommandHandler,
+    ContextTypes,
+)
 
 from bot.database import init_db, lire_score
+from bot.handlers import commande_quiz, reponse_bouton
 
 # Lit le fichier .env et met son contenu dans les variables d'environnement
 load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN")
 
 
-# Fonction appelée quand l'utilisateur envoie /start
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "Bienvenue sur CodeRoute BF ! Entraîne-toi au code de la route."
+        "Bienvenue sur CodeRoute BF ! Entraîne-toi au code de la route. Envoie /quiz pour commencer."
     )
+
+
 async def aide(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "Besoin d'aide ? Voici quelques commandes disponibles : /start, /aide, /score"
+        "Commandes disponibles :\n/start\n/quiz\n/score\n/aide"
     )
+
 
 async def score(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.message.from_user.id
@@ -32,25 +39,24 @@ async def score(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(
             f"{nom}, ton score est de {bonnes_reponses}/{total_reponses} bonnes réponses."
         )
-    
+
 
 def main():
-    init_db()  # Initialise la base de données si nécessaire
+    init_db()  # Crée la table des scores si nécessaire
     if not TOKEN:
         raise SystemExit("BOT_TOKEN introuvable : vérifie ton fichier .env")
 
-    # Construit l'application du bot avec ton token
     app = ApplicationBuilder().token(TOKEN).build()
 
-    # Relie la commande /start à la fonction start
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("aide", aide))
     app.add_handler(CommandHandler("score", score))
+    app.add_handler(CommandHandler("quiz", commande_quiz))
+    # Les clics sur les boutons dont le callback_data commence par "rep:"
+    app.add_handler(CallbackQueryHandler(reponse_bouton, pattern="^rep:"))
 
-    # Le bot interroge Telegram en boucle pour recevoir les messages
     app.run_polling()
 
 
-# Ce bloc ne s'exécute que si on lance ce fichier directement
 if __name__ == "__main__":
     main()
