@@ -1,5 +1,8 @@
 import json
 import random
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def charger_questions(chemin):
@@ -8,10 +11,10 @@ def charger_questions(chemin):
             contenu = json.load(f)
         return contenu
     except FileNotFoundError:
-        print("Fichier introuvable :", chemin)
+        logger.error("Fichier introuvable : %s", chemin)
         raise
     except json.JSONDecodeError:
-        print("Fichier JSON mal formé :", chemin)
+        logger.error("Fichier JSON mal formé : %s", chemin)
         raise
 
 
