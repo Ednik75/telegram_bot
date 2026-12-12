@@ -32,3 +32,6 @@ def trouver_question_par_id(questions, id_question):
         if question["id"] == id_question:
             return question
     return None
+def tirer_questions(questions, n):
+    """Tire n questions différentes (ou moins s'il y en a moins que n)."""
+    return random.sample(questions, min(n, len(questions)))
