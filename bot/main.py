@@ -9,7 +9,7 @@ from telegram.ext import (
 )
 
 from bot.database import init_db, lire_score
-from bot.handlers import commande_quiz, reponse_bouton
+from bot.handlers import commande_quiz, question_suivante, reponse_bouton
 
 # Lit le fichier .env et met son contenu dans les variables d'environnement
 load_dotenv()
@@ -49,6 +49,8 @@ def main():
     app = ApplicationBuilder().token(TOKEN).build()
 
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(CallbackQueryHandler(reponse_bouton, pattern="^rep:"))
+    app.add_handler(CallbackQueryHandler(question_suivante, pattern="^suivant$"))
     app.add_handler(CommandHandler("aide", aide))
     app.add_handler(CommandHandler("score", score))
     app.add_handler(CommandHandler("quiz", commande_quiz))

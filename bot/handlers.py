@@ -12,8 +12,8 @@ from bot.quiz import (
 CHEMIN_QUESTIONS = "data/questions.json"
 
 
-async def commande_quiz(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """/quiz : envoie une question au hasard avec un bouton par choix."""
+async def envoyer_question(message):
+    """Tire une question et l'envoie avec ses boutons, dans le chat de `message`."""
     questions = charger_questions(CHEMIN_QUESTIONS)
     question = tirer_question(questions)
 
@@ -25,15 +25,26 @@ async def commande_quiz(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
 
     clavier = InlineKeyboardMarkup(boutons)
-    await update.message.reply_text(question["question"], reply_markup=clavier)
+    await message.reply_text(question["question"], reply_markup=clavier)
+
+
+async def commande_quiz(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """/quiz : le message est celui que l'utilisateur vient d'envoyer."""
+    await envoyer_question(update.message)
+
+
+async def question_suivante(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Clic sur « Question suivante » : le message est celui qui porte le bouton."""
+    query = update.callback_query
+    await query.answer()
+    await envoyer_question(query.message)
 
 
 async def reponse_bouton(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Appelée quand l'utilisateur clique sur un bouton de réponse."""
     query = update.callback_query
-    await query.answer()  # dit à Telegram que le clic est bien reçu
+    await query.answer()
 
-    # "rep:3:1" -> id_question = 3, index_choisi = 1 (on convertit en nombres)
     _, id_question, index_choisi = query.data.split(":")
     id_question = int(id_question)
     index_choisi = int(index_choisi)
@@ -48,7 +59,6 @@ async def reponse_bouton(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     est_correcte = verifier_reponse(question, index_choisi)
 
-    # On enregistre le résultat dans la base (scores)
     utilisateur = query.from_user
     enregistrer_reponse(utilisateur.id, utilisateur.first_name, est_correcte)
 
@@ -59,5 +69,9 @@ async def reponse_bouton(update: Update, context: ContextTypes.DEFAULT_TYPE):
         verdict = f"❌ Mauvaise réponse.\nLa bonne réponse était : {bonne}"
 
     texte = f"{question['question']}\n\n{verdict}\n\n{question['explication']}"
-    # Sans reply_markup, les boutons disparaissent : on ne peut pas répondre deux fois
-    await query.edit_message_text(texte)
+
+    # Un seul bouton sous le résultat : il lance la question suivante
+    clavier = InlineKeyboardMarkup(
+        [[InlineKeyboardButton("➡️ Question suivante", callback_data="suivant")]]
+    )
+    await query.edit_message_text(texte, reply_markup=clavier)
