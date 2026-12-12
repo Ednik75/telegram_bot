@@ -9,7 +9,15 @@ from telegram.ext import (
 )
 
 from bot.database import init_db, lire_score
-from bot.handlers import commande_quiz, question_suivante, reponse_bouton
+from bot.handlers import (
+    commande_partie,
+    commande_quiz,
+    partie_suivante,
+    question_suivante,
+    rejouer,
+    reponse_bouton,
+    reponse_partie,
+)
 
 # Lit le fichier .env et met son contenu dans les variables d'environnement
 load_dotenv()
@@ -18,13 +26,19 @@ TOKEN = os.getenv("BOT_TOKEN")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "Bienvenue sur CodeRoute BF ! Entraîne-toi au code de la route. Envoie /quiz pour commencer."
+        "Bienvenue sur CodeRoute BF ! Entraîne-toi au code de la route.\n"
+        "Envoie /quiz pour une question, ou /partie pour une série de 10 questions."
     )
 
 
 async def aide(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "Commandes disponibles :\n/start\n/quiz\n/score\n/aide"
+        "Commandes disponibles :\n"
+        "/start : message de bienvenue\n"
+        "/quiz : une question\n"
+        "/partie : une série de 10 questions\n"
+        "/score : ton score\n"
+        "/aide : cette aide"
     )
 
 
@@ -48,14 +62,21 @@ def main():
 
     app = ApplicationBuilder().token(TOKEN).build()
 
+    # Commandes
     app.add_handler(CommandHandler("start", start))
-    app.add_handler(CallbackQueryHandler(reponse_bouton, pattern="^rep:"))
-    app.add_handler(CallbackQueryHandler(question_suivante, pattern="^suivant$"))
     app.add_handler(CommandHandler("aide", aide))
     app.add_handler(CommandHandler("score", score))
     app.add_handler(CommandHandler("quiz", commande_quiz))
-    # Les clics sur les boutons dont le callback_data commence par "rep:"
+    app.add_handler(CommandHandler("partie", commande_partie))
+
+    # Boutons de /quiz (réponses "rep:..." et bouton "suivant")
     app.add_handler(CallbackQueryHandler(reponse_bouton, pattern="^rep:"))
+    app.add_handler(CallbackQueryHandler(question_suivante, pattern="^suivant$"))
+
+    # Boutons de /partie (réponses "pr:...", "p_suivant" et "p_rejouer")
+    app.add_handler(CallbackQueryHandler(reponse_partie, pattern="^pr:"))
+    app.add_handler(CallbackQueryHandler(partie_suivante, pattern="^p_suivant$"))
+    app.add_handler(CallbackQueryHandler(rejouer, pattern="^p_rejouer$"))
 
     app.run_polling()
 
