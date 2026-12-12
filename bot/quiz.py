@@ -3,9 +3,16 @@ import random
 
 
 def charger_questions(chemin):
-    with open(chemin, encoding="utf-8") as f:
-        contenu = json.load(f)
-    return contenu
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            contenu = json.load(f)
+        return contenu
+    except FileNotFoundError:
+        print("Fichier introuvable :", chemin)
+        raise
+    except json.JSONDecodeError:
+        print("Fichier JSON mal formé :", chemin)
+        raise
 
 
 
