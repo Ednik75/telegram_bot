@@ -1,3 +1,6 @@
+import pytest
+import json
+
 from bot.quiz import charger_questions, tirer_question, trouver_question_par_id, verifier_reponse
 from bot.quiz import charger_questions, tirer_question, verifier_reponse, trouver_question_par_id
 CHEMIN = "data/questions.json"
@@ -39,3 +42,14 @@ def test_trouver_question_inexistante():
     questions = charger_questions(CHEMIN)
     resultat = trouver_question_par_id(questions, 999)
     assert resultat is None
+
+
+def test_fichier_manquant():
+    with pytest.raises(FileNotFoundError):
+        charger_questions("data/inexistant.json")
+
+def test_json_invalide(tmp_path):
+    fichier = tmp_path / "casse.json"
+    fichier.write_text("[{", encoding="utf-8")
+    with pytest.raises(json.JSONDecodeError):
+        charger_questions(str(fichier))

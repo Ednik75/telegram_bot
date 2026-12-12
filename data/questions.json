@@ -43,7 +43,198 @@
         "choix": ["Ralentir et passer si personne ne vient", "Klaxonner avant de passer", "Céder le passage sans forcément s'arrêter", "Marquer un arrêt complet, puis céder le passage"],
         "bonne_reponse": 3,
         "explication": "au STOP, l'arrêt complet est obligatoire même si la route semble libre, puis on laisse passer les autres usagers)."
+    },
+
+    {
+        "id": 6,
+        "categorie": "panneaux",
+        "question": "Que signifie un panneau triangulaire pointe vers le bas, à bord rouge ?",
+        "choix": ["Danger", "Cédez le passage", "Stop", "Sens interdit"],
+        "bonne_reponse": 1,
+        "explication": "Ce panneau impose de céder le passage aux autres usagers}."
+    },
+
+    {
+        "id": 7,
+        "categorie":"panneaux",
+        "question": "Que signifie un panneau triangulaire pointe vers le bas, à bord rouge ?",
+        "choix": ["Danger", "Cédez le passage", "Stop", "Sens interdit"],
+        "bonne_reponse": 1, "explication": "Ce panneau impose de céder le passage aux autres usagers."
+    },
+     
+
+    {"id": 8,
+    "categorie": "panneaux",
+    "question": "Quelle est la forme du panneau STOP ?",
+    "choix": ["Triangulaire", "Ronde", "Carrée", "Octogonale"],
+    "bonne_reponse": 3, "explication": "Le panneau STOP est octogonal (8 côtés) et rouge."
+    },
+
+
+    {"id": 9,
+    "categorie": "panneaux",
+    "question": "Que signifie un panneau rond à fond rouge avec une barre blanche horizontale ?",
+    "choix": ["Stationnement interdit", "Fin d'obligation", "Sens interdit", "Danger"],
+    "bonne_reponse": 2,
+    "explication": "Ce panneau interdit d'entrer dans la voie : c'est un sens interdit."
+    },
+
+
+    {"id": 10, "categorie": "securite",
+    "question": "Quand faut-il attacher sa ceinture de sécurité ?",
+    "choix": ["Seulement sur autoroute", "Seulement le conducteur", "Seulement la nuit", "À chaque trajet, pour tous les occupants équipés"],
+    "bonne_reponse": 3,
+    "explication": "La ceinture réduit fortement les blessures graves : elle se porte à chaque trajet."
+
+    },
+
+
+    {"id": 11,
+    "categorie": "securite",
+    "question": "Pourquoi ne faut-il pas téléphoner en tenant son téléphone en conduisant ?",
+    "choix": ["Il distrait l'attention et occupe une main", "Il use la batterie", "Il gêne la radio de bord", "Il n'y a aucune raison"],
+    "bonne_reponse": 0,
+    "explication": "Le téléphone détourne l'attention de la route et empêche de contrôler le véhicule."
+    },
+
+
+    {"id": 12,
+    "categorie": "securite",
+    "question": "Quel est l'effet de l'alcool sur la conduite ?",
+    "choix": ["Il améliore les réflexes", "Il réduit la vigilance et allonge le temps de réaction", "Il n'a aucun effet en petite quantité", "Il aide à rester éveillé"],
+    "bonne_reponse": 1,
+    "explication": "L'alcool diminue l'attention, ralentit les réactions et fausse l'appréciation des distances."
+
+    },
+
+
+    {"id": 13,
+    "categorie": "securite",
+    "question": "Vous ressentez de la fatigue au volant. Que faites-vous ?",
+    "choix": ["J'ouvre la fenêtre et je continue", "Je monte le volume de la musique", "Je m'arrête dans un endroit sûr et je me repose", "Je roule plus vite pour arriver plus tôt"],
+    "bonne_reponse": 2,
+    "explication": "Seul le repos élimine la fatigue. Les astuces ne font que retarder l'endormissement."
+    
+    },
+
+
+    {"id": 14,
+    "categorie": "securite",
+    "question": "Le casque est-il obligatoire pour le conducteur d'une moto ?",
+    "choix": ["Non, il est facultatif", "Seulement hors agglomération", "Seulement la nuit", "Oui, et il doit être correctement attaché"],
+    "bonne_reponse": 3, 
+    "explication": "Le casque protège la tête, et il ne protège que s'il est bien attaché."
+
+    },
+
+
+    {"id": 15, 
+    "categorie": "securite", 
+    "question": "Pourquoi garder une distance de sécurité avec le véhicule qui vous précède ?", 
+    "choix": ["Pour économiser du carburant", "Pour pouvoir freiner à temps s'il freine brusquement", "Pour mieux voir les panneaux", "Pour pouvoir le doubler"], 
+    "bonne_reponse": 1, 
+    "explication": "Il faut du temps et de la distance pour réagir et s'arrêter."
+
+    },
+
+    {"id": 16, 
+    "categorie": "securite", 
+    "question": "Sur route mouillée, que devient la distance de freinage ?", 
+    "choix": ["Elle diminue", "Elle reste la même", "Elle augmente", "Elle dépend de la couleur du véhicule"], 
+    "bonne_reponse": 2, 
+    "explication": "L'adhérence diminue sur chaussée mouillée : il faut plus de distance pour s'arrêter."
+
+    },
+
+
+    {"id": 17, 
+    "categorie": "vitesse", 
+    "question": "Dans quelle situation faut-il réduire sa vitesse même sans panneau de limitation ?", 
+    "choix": ["Par pluie, brouillard ou aux abords d'une école", "Sur une route droite et dégagée", "Jamais", "Seulement la nuit"], 
+    "bonne_reponse": 0, 
+    "explication": "La vitesse doit toujours s'adapter aux conditions : météo, visibilité, présence de piétons."
+ 
+    },
+
+    {"id": 18, 
+    "categorie": "vitesse", 
+    "question": "La vitesse maximale autorisée peut-elle toujours être atteinte ?", 
+    "choix": ["Oui, toujours", "Non, c'est un maximum à adapter aux conditions", "Oui, si l'on est pressé", "Seulement la nuit"], 
+    "bonne_reponse": 1, 
+    "explication": "La limitation est un plafond, pas un objectif. Les conditions peuvent imposer de rouler moins vite."
+
+    },
+
+    {"id": 19, 
+    "categorie": "mecanique", 
+    "question": "Pourquoi vérifier régulièrement la pression des pneus ?", 
+    "choix": ["Pour que les pneus soient plus propres", "Pour rouler plus vite", "Pour ne jamais avoir à les changer", "Une mauvaise pression nuit à la tenue de route et au freinage, et use les pneus"], 
+    "bonne_reponse": 3, 
+    "explication": "Des pneus mal gonflés sont dangereux et s'usent plus vite."
+
+    },
+
+    {"id": 20, 
+    "categorie": "mecanique", 
+    "question": "Le voyant rouge de pression d'huile s'allume en roulant. Que faites-vous ?", 
+    "choix": ["Je continue jusqu'à destination", "J'accélère pour refroidir le moteur", "Je m'arrête dès que possible en sécurité et je coupe le moteur", "J'attends le prochain garage"], 
+    "bonne_reponse": 2, 
+    "explication": "Rouler sans pression d'huile peut détruire le moteur en quelques minutes."
+    },
+
+    {"id": 21, 
+    "categorie": "mecanique", 
+    "question": "La pédale de frein devient molle ou le freinage moins efficace. Que faire ?", 
+    "choix": ["Faire vérifier le véhicule sans attendre", "Continuer en roulant doucement", "Attendre le prochain entretien", "Ne plus utiliser que le frein à main"], 
+    "bonne_reponse": 0, 
+    "explication": "Un défaut de freinage est un danger immédiat : il faut faire contrôler le véhicule avant de rouler."
+
+    },
+
+    {"id": 22, 
+    "categorie": "mecanique", 
+    "question": "Pourquoi s'assurer que les feux et les clignotants fonctionnent ?", 
+    "choix": ["Pour la décoration", "Pour économiser la batterie", "Uniquement pour les contrôles de police", "Pour voir, être vu et signaler ses manœuvres"], 
+    "bonne_reponse": 3, 
+    "explication": "Les feux et clignotants permettent aux autres usagers de vous voir et de comprendre vos intentions."
+    },
+
+    {"id": 23, 
+    "categorie": "priorites", 
+    "question": "Que faut-il faire avant de changer de direction ?", 
+    "choix": ["Klaxonner seulement", "Signaler avec le clignotant et regarder dans les rétroviseurs", "Freiner fortement", "Rien de particulier"], 
+    "bonne_reponse": 1, 
+    "explication": "On avertit les autres à l'avance et on vérifie que la manœuvre est possible sans danger."
+
+    },
+
+    {"id": 24, 
+    "categorie": "priorites", 
+    "question": "Un piéton est engagé sur un passage pour piétons. Que faites-vous ?", 
+    "choix": ["Je klaxonne", "J'accélère pour passer avant lui", "Je ralentis et je le laisse passer", "Je le contourne rapidement"], 
+    "bonne_reponse": 2, 
+    "explication": "Le piéton engagé est vulnérable : on lui laisse le temps de traverser."
+
+    },
+
+
+    {"id": 25, 
+    "categorie": "priorites", 
+    "question": "Une ambulance avec sirène et gyrophare arrive derrière vous. Que faites-vous ?", 
+    "choix": ["J'accélère", "Je me range pour lui faciliter le passage, en sécurité", "Je reste au milieu de la route", "Je klaxonne"], 
+    "bonne_reponse": 1, 
+    "explication": "Les véhicules de secours sont prioritaires : on leur libère le passage sans prendre de risque."
+
+    },
+
+    {"id": 26, 
+    "categorie": "priorites", 
+    "question": "Que signifie un feu tricolore rouge fixe ?", 
+    "choix": ["Arrêt obligatoire", "Ralentir seulement", "Passer si personne ne vient", "Vous avez la priorité"], 
+    "bonne_reponse": 0, 
+    "explication": "Au feu rouge, on s'arrête derrière la ligne et on attend le vert."
     }
+    
 
 
 
